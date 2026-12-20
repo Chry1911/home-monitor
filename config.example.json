@@ -1,0 +1,14 @@
+{
+  "port": 8088,
+  "bind": "0.0.0.0",
+  "dashboardPassword": "",
+  "agentToken": "generato-al-primo-avvio",
+  "proxmox": [
+    { "name": "Proxmox", "host": "192.168.1.X", "port": 8006, "tokenId": "monitor@pve!dashboard", "tokenSecret": "" }
+  ],
+  "synology": [
+    { "name": "Synology", "host": "192.168.1.X", "port": 5001, "https": true, "user": "", "password": "" }
+  ],
+  "network": { "subnet": "auto", "scanSeconds": 60, "offlineAfterMinutes": 5 },
+  "thresholds": { "diskPercent": 90, "ramPercent": 95, "tempC": 85, "diskTempC": 55 }
+}

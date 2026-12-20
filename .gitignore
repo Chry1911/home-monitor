@@ -1,0 +1,9 @@
+config.json
+data/
+node_modules/
+dist/
+release/
+anteprime/
+.env*
+*.pem
+*.log

@@ -1,0 +1,13 @@
+/* Hallmark · component: setup window · genre: modern-minimal · theme: Console (shared with app.css) · states: idle, searching, empty, error, busy · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: V, plain by intent */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./shared.css");
+main, form { display: grid; gap: var(--space-md); } main { padding: var(--space-xl); }
+h1 { font-size: var(--text-3xl); } p { color: var(--color-muted); font-size: var(--text-sm); } p.is-bad { color: var(--color-bad); min-height: 1lh; }
+fieldset { border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); padding: 0; margin: 0; overflow: hidden; }
+.opt { display: grid; grid-template-columns: 18px 1fr; gap: var(--space-3xs) var(--space-sm); padding: var(--space-md); cursor: pointer; background: var(--color-paper-2); }
+.opt + .opt { border-top: var(--rule-hair) solid var(--color-rule); }
+.opt input[type=radio] { accent-color: var(--color-accent); min-height: 0; margin: var(--space-2xs) 0 0; width: 16px; height: 16px; padding: 0; }
+.opt b { font-weight: 500; } .opt small { grid-column: 2; color: var(--color-ink-2); font-size: var(--text-sm); } .opt:has(:checked) { background: var(--color-accent-soft); }
+.two { display: grid; grid-template-columns: 3fr 2fr; gap: var(--space-md); }

@@ -1,0 +1,71 @@
+{
+  "name": "home-monitor",
+  "productName": "Home Monitor",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Widget e dashboard per Proxmox, PC, Synology e rete di casa",
+  "author": "Home Monitor",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "vite",
+    "build": "vite build",
+    "app": "vite build && electron .",
+    "installer": "vite build && electron-builder --win nsis",
+    "test": "node --test test/*.test.js",
+    "vendors": "node tools/update-vendors.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "build": {
+    "appId": "it.homemonitor.app",
+    "directories": {
+      "output": "release",
+      "buildResources": "desktop"
+    },
+    "files": [
+      "desktop/**/*",
+      "lib/**/*",
+      "dist/**/*",
+      "agents/**/*",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "agents/agent-windows.ps1",
+        "to": "agent-windows.ps1"
+      }
+    ],
+    "electronLanguages": [
+      "it",
+      "en-US"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "desktop/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "HomeMonitor-Setup-${version}.exe",
+      "shortcutName": "Home Monitor",
+      "installerLanguages": [
+        "it_IT"
+      ],
+      "language": "1040"
+    }
+  },
+  "devDependencies": {
+    "@fontsource/atkinson-hyperlegible-mono": "^5.3.1",
+    "@fontsource/host-grotesk": "^5.3.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.4"
+  }
+}
